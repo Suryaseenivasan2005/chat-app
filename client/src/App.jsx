@@ -14,6 +14,7 @@ import CallingInterface from './components/CallingInterface.jsx'
 import NotificationModal from './components/NotificationModal.jsx'
 import DemoIntroPage from './pages/DemoIntroPage.jsx'
 import DemoExpiredPage from './pages/DemoExpiredPage.jsx'
+import LandingPage from './pages/LandingPage.jsx'
 
 const App = () => {
   const { authUser, demoExpired } = useContext(AuthContext)
@@ -30,12 +31,14 @@ const App = () => {
           {demoExpired && <DemoExpiredPage />}
 
           <Routes>
-            <Route path="/" element={authUser ? <HomePage /> : <Navigate to="/login" />} />
-            <Route path="/login" element={!authUser ? <LoginPage /> : <Navigate to="/" />} />
+            <Route path="/" element={authUser ? <HomePage /> : <LandingPage />} />
+            <Route path="/login" element={!authUser ? <LoginPage defaultMode="Login" /> : <Navigate to="/" />} />
+            <Route path="/signup" element={!authUser ? <LoginPage defaultMode="Sign up" /> : <Navigate to="/" />} />
             <Route path="/demo" element={<DemoIntroPage />} />
             <Route path="/profile" element={authUser ? <ProfilePage /> : <Navigate to="/login" />} />
             <Route path="/groups/create" element={authUser ? <GroupCreatePage /> : <Navigate to="/login" />} />
             <Route path="/friends/request" element={authUser ? <FriendRequestPage /> : <Navigate to="/login" />} />
+            <Route path="*" element={<Navigate to="/" />} />
           </Routes>
         </div>
       </NotificationProvider>

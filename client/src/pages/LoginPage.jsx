@@ -1,4 +1,5 @@
-import React, { useContext, useState, useRef } from 'react';
+import React, { useContext, useState, useRef, useEffect } from 'react';
+import { useNavigate } from 'react-router-dom';
 import assets from '../assets/assets';
 import img99 from '../assets/img99.jpeg';
 import { AuthContext } from '../../context/AuthContext';
@@ -97,8 +98,9 @@ const defaultProfilePics = [
   { src: pfp_drops_6, alt: 'Drops 6' }
 ];
 
-const LoginPage = () => {
-  const [currentState, setCurrentState] = useState("Sign up");
+const LoginPage = ({ defaultMode = "Login" }) => {
+  const navigate = useNavigate();
+  const [currentState, setCurrentState] = useState(defaultMode);
   const [fullName, setFullName] = useState("");
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
@@ -107,6 +109,11 @@ const LoginPage = () => {
   const [profilePic, setProfilePic] = useState("");
   const [customProfilePic, setCustomProfilePic] = useState("");
   const fileInputRef = useRef(null);
+
+  useEffect(() => {
+    setCurrentState(defaultMode);
+    setIsDataSubmitted(false);
+  }, [defaultMode]);
 
   const { login } = useContext(AuthContext);
 
@@ -133,8 +140,21 @@ const LoginPage = () => {
     <div className="min-h-screen bg-cover bg-center flex items-center justify-center gap-8 sm:justify-evenly max-sm:flex-col backdrop-blur-2xl">
       {/* Left Column */}
       <div className="flex flex-col items-center gap-4 max-md:hidden">
-        <img src={img99} alt="" style={{ borderRadius: '12px' }} className="w-88 h-88 shadow-2xl" />
+        <img
+          src={img99}
+          alt="Talklet Logo"
+          onClick={() => navigate('/')}
+          style={{ borderRadius: '12px' }}
+          className="w-88 h-88 shadow-2xl cursor-pointer hover:scale-[1.02] transition-transform"
+        />
         <h1 className="text-white text-4xl font-bold tracking-tight">Talklet</h1>
+        <button
+          type="button"
+          onClick={() => navigate('/')}
+          className="text-sm text-gray-300 hover:text-white transition-colors bg-transparent border-none cursor-pointer"
+        >
+          ← Back to Home
+        </button>
       </div>
 
       {/* Right Column */}
@@ -268,10 +288,7 @@ const LoginPage = () => {
             <p className="text-sm text-gray-400 text-center">
               Already have an account?{' '}
               <span
-                onClick={() => {
-                  setCurrentState("Login");
-                  setIsDataSubmitted(false);
-                }}
+                onClick={() => navigate('/login')}
                 className="font-bold text-purple-400 cursor-pointer hover:text-purple-300 transition-colors"
               >
                 Login here
@@ -281,13 +298,29 @@ const LoginPage = () => {
             <p className="text-sm text-gray-400 text-center">
               Don't have an account?{' '}
               <span
-                onClick={() => setCurrentState("Sign up")}
+                onClick={() => navigate('/signup')}
                 className="font-bold text-purple-400 cursor-pointer hover:text-purple-300 transition-colors"
               >
                 Create account
               </span>
             </p>
           )}
+          <div className="flex items-center justify-between pt-2 text-xs text-gray-400">
+            <button
+              type="button"
+              onClick={() => navigate('/')}
+              className="hover:text-white transition-colors bg-transparent border-none cursor-pointer md:hidden"
+            >
+              ← Home
+            </button>
+            <button
+              type="button"
+              onClick={() => navigate('/demo')}
+              className="text-[#03e9ef] hover:underline bg-transparent border-none cursor-pointer ml-auto"
+            >
+              Try 15-min Demo →
+            </button>
+          </div>
         </div>
       </form>
     </div>
